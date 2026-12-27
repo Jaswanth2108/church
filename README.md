@@ -2,6 +2,11 @@
 
 A warm, responsive single-page website for **Grace Fellowship Church**, built with React, Vite, and Tailwind CSS v4.
 
+[![Live Web App](https://img.shields.io/badge/Live%20Web%20App-Visit%20Site-b0894c?style=for-the-badge)](https://jaswanth2108.github.io/church/)
+[![Deploy to GitHub Pages](https://github.com/Jaswanth2108/church/actions/workflows/deploy.yml/badge.svg)](https://github.com/Jaswanth2108/church/actions/workflows/deploy.yml)
+
+**Live URL:** [https://jaswanth2108.github.io/church/](https://jaswanth2108.github.io/church/)
+
 ![Grace Fellowship Church Sanctuary](src/assets/hero-sanctuary.jpg)
 
 ## Features
@@ -87,3 +92,9 @@ npm run dev
 | Church Exterior | Latest Sermon Feature |
 | --- | --- |
 | ![Church Exterior](src/assets/church-exterior.jpg) | ![Open Bible](src/assets/sermon-bible.jpg) |
+
+## Live Deployment
+
+This repository deploys automatically to GitHub Pages on every push to `main` via [.github/workflows/deploy.yml](.github/workflows/deploy.yml):
+
+- **Live Web App:** [https://jaswanth2108.github.io/church/](https://jaswanth2108.github.io/church/)
