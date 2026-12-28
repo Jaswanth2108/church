@@ -30,27 +30,34 @@ export default function Navbar({ links }) {
   }, [])
 
   useEffect(() => {
-    const sectionIds = links.map((l) => l.href.replace('#', '')).filter(Boolean)
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean)
+    const trackedIds = [...links.map((l) => l.href.replace('#', '')), 'visit'].filter(Boolean)
 
-    if (elements.length === 0) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-        if (visible.length > 0) {
-          setActiveId(visible[0].target.id)
+    const updateActive = () => {
+      const marker = window.scrollY + 180
+      let current = ''
+      for (const id of trackedIds) {
+        const el = document.getElementById(id)
+        if (!el) continue
+        const top = el.getBoundingClientRect().top + window.scrollY
+        if (top <= marker) {
+          current = id
         }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.3, 0.6] },
-    )
+      }
+      // Clear pill when scrolled to the Plan Your Visit section or footer
+      if (current === 'visit') {
+        setActiveId('')
+      } else {
+        setActiveId(current)
+      }
+    }
 
-    elements.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+    updateActive()
+    window.addEventListener('scroll', updateActive, { passive: true })
+    window.addEventListener('resize', updateActive, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', updateActive)
+      window.removeEventListener('resize', updateActive)
+    }
   }, [links])
 
   useEffect(() => {
@@ -87,7 +94,7 @@ export default function Navbar({ links }) {
           >
             <CrossMark className="w-4 h-4" />
           </span>
-          <span className="flex flex-col leading-none">
+          <span className="flex flex-col leading-none whitespace-nowrap">
             <span
               className={`font-serif text-xl tracking-tight transition-colors ${
                 elevated ? 'text-[#111110]' : 'text-white'
@@ -107,7 +114,7 @@ export default function Navbar({ links }) {
 
         {/* Desktop Nav */}
         <nav
-          className={`hidden md:flex items-center gap-1 rounded-full p-1 transition-colors ${
+          className={`hidden lg:flex items-center gap-1 rounded-full p-1 transition-colors ${
             elevated ? 'bg-black/[0.04]' : 'bg-white/10 backdrop-blur-md border border-white/15'
           }`}
           aria-label="Primary"
@@ -119,7 +126,7 @@ export default function Navbar({ links }) {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? 'location' : undefined}
-                className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all duration-200 ${
+                className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all duration-200 ${
                   elevated
                     ? isActive
                       ? 'bg-[#111110] text-white shadow-xs'
@@ -139,7 +146,7 @@ export default function Navbar({ links }) {
         <div className="flex items-center gap-2">
           <a
             href="#visit"
-            className={`hidden md:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-[13px] font-medium transition-all duration-200 ${
+            className={`hidden lg:inline-flex whitespace-nowrap items-center gap-1.5 px-5 py-2.5 rounded-full text-[13px] font-medium transition-all duration-200 ${
               elevated
                 ? 'bg-[#111110] text-[#fbf9f5] hover:bg-[#a97e42]'
                 : 'bg-white text-[#111110] hover:bg-[#f2eee6]'
@@ -153,7 +160,7 @@ export default function Navbar({ links }) {
 
           <button
             type="button"
-            className={`md:hidden w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+            className={`lg:hidden w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
               elevated
                 ? 'text-[#111110] hover:bg-black/5'
                 : 'text-white bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20'
@@ -181,7 +188,7 @@ export default function Navbar({ links }) {
         <nav
           id="mobile-nav-menu"
           aria-label="Mobile"
-          className="pointer-events-auto md:hidden mt-2.5 max-w-5xl mx-auto rounded-3xl bg-[#fbf9f5]/95 backdrop-blur-xl border border-black/10 shadow-[0_20px_50px_-15px_rgba(17,17,16,0.25)] p-4 space-y-1"
+          className="pointer-events-auto lg:hidden mt-2.5 max-w-5xl mx-auto rounded-3xl bg-[#fbf9f5]/95 backdrop-blur-xl border border-black/10 shadow-[0_20px_50px_-15px_rgba(17,17,16,0.25)] p-4 space-y-1"
         >
           {links.map((link) => {
             const isActive = activeId === link.href.replace('#', '')

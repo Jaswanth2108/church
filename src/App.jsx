@@ -154,6 +154,9 @@ function App() {
           <img
             src={heroSanctuaryImg}
             alt="Sunlit interior of Grace Fellowship Church sanctuary with wooden pews and arched windows"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover object-center animate-hero-zoom"
           />
           <div
