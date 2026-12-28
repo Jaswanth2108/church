@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { CHURCH_INFO } from '../data/churchData'
 
-export function CrossMark({ className = 'w-6 h-6' }) {
+export function CrossMark({ className = 'w-5 h-5' }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -12,7 +12,7 @@ export function CrossMark({ className = 'w-6 h-6' }) {
       className={className}
       aria-hidden="true"
     >
-      <path d="M12 3v18M6.5 8.5h11" />
+      <path d="M12 3.5v17M7 9h10" />
     </svg>
   )
 }
@@ -23,7 +23,7 @@ export default function Navbar({ links }) {
   const [activeId, setActiveId] = useState('')
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36)
+    const onScroll = () => setScrolled(window.scrollY > 40)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -62,42 +62,42 @@ export default function Navbar({ links }) {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [menuOpen])
 
-  const solid = scrolled || menuOpen
+  const elevated = scrolled || menuOpen
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
-        solid
-          ? 'bg-[#faf8f4]/95 backdrop-blur-md border-b border-[#e6dfd2] shadow-xs'
-          : 'bg-gradient-to-b from-slate-950/60 to-transparent border-b border-transparent'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+    <header className="fixed top-0 inset-x-0 z-40 px-4 sm:px-6 transition-all duration-500 ease-out pointer-events-none">
+      <div
+        className={`pointer-events-auto mx-auto transition-all duration-500 ease-out ${
+          elevated
+            ? 'mt-3 max-w-5xl rounded-full bg-[#fbf9f5]/85 backdrop-blur-xl border border-black/10 shadow-[0_14px_40px_-14px_rgba(17,17,16,0.18)] px-3 sm:px-4 h-16'
+            : 'mt-0 max-w-7xl bg-transparent border border-transparent px-2 sm:px-4 h-24'
+        } flex items-center justify-between`}
+      >
         {/* Brand */}
         <a
           href="#top"
-          className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b0894c] rounded-full pr-2"
+          className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a97e42] rounded-full pr-2"
         >
           <span
-            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
-              solid
-                ? 'bg-[#1e293b] text-[#e6dfd2] group-hover:bg-[#96723a] group-hover:text-white'
-                : 'bg-white/15 backdrop-blur-xs text-[#f0d8a8] border border-white/25 group-hover:bg-[#b0894c] group-hover:text-white group-hover:border-[#b0894c]'
+            className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ${
+              elevated
+                ? 'bg-[#111110] text-[#fbf9f5] group-hover:bg-[#a97e42]'
+                : 'bg-white/15 backdrop-blur-md text-white border border-white/25 group-hover:bg-[#a97e42] group-hover:border-[#a97e42]'
             }`}
           >
-            <CrossMark className="w-5 h-5" />
+            <CrossMark className="w-4 h-4" />
           </span>
-          <span className="flex flex-col leading-tight">
+          <span className="flex flex-col leading-none">
             <span
-              className={`font-serif text-lg font-semibold tracking-tight transition-colors ${
-                solid ? 'text-[#1c1917]' : 'text-white'
+              className={`font-serif text-xl tracking-tight transition-colors ${
+                elevated ? 'text-[#111110]' : 'text-white'
               }`}
             >
               {CHURCH_INFO.name}
             </span>
             <span
-              className={`text-[11px] uppercase tracking-[0.2em] transition-colors ${
-                solid ? 'text-[#78716c]' : 'text-[#e7e5e4]/85'
+              className={`mt-0.5 text-[10px] uppercase tracking-[0.22em] font-medium transition-colors ${
+                elevated ? 'text-[#686259]' : 'text-white/75'
               }`}
             >
               {CHURCH_INFO.subtitle}
@@ -106,7 +106,12 @@ export default function Navbar({ links }) {
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-7" aria-label="Primary">
+        <nav
+          className={`hidden md:flex items-center gap-1 rounded-full p-1 transition-colors ${
+            elevated ? 'bg-black/[0.04]' : 'bg-white/10 backdrop-blur-md border border-white/15'
+          }`}
+          aria-label="Primary"
+        >
           {links.map((link) => {
             const isActive = activeId === link.href.replace('#', '')
             return (
@@ -114,69 +119,69 @@ export default function Navbar({ links }) {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative py-1.5 text-sm font-medium transition-colors ${
-                  solid
+                className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all duration-200 ${
+                  elevated
                     ? isActive
-                      ? 'text-[#1c1917]'
-                      : 'text-[#57534e] hover:text-[#1c1917]'
+                      ? 'bg-[#111110] text-white shadow-xs'
+                      : 'text-[#57534e] hover:text-[#111110]'
                     : isActive
-                      ? 'text-white'
+                      ? 'bg-white text-[#111110]'
                       : 'text-white/85 hover:text-white'
                 }`}
               >
                 {link.label}
-                <span
-                  className={`absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-[#b0894c] transition-transform duration-200 origin-left ${
-                    isActive ? 'scale-x-100' : 'scale-x-0'
-                  }`}
-                />
               </a>
             )
           })}
+        </nav>
 
+        {/* Right Actions */}
+        <div className="flex items-center gap-2">
           <a
             href="#visit"
-            className={`ml-2 px-5 py-2.5 rounded-full text-sm font-medium transition-colors shadow-xs ${
-              solid
-                ? 'bg-[#1e293b] text-[#faf8f4] hover:bg-[#96723a]'
-                : 'bg-[#b0894c] text-white hover:bg-[#96723a]'
+            className={`hidden md:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-[13px] font-medium transition-all duration-200 ${
+              elevated
+                ? 'bg-[#111110] text-[#fbf9f5] hover:bg-[#a97e42]'
+                : 'bg-white text-[#111110] hover:bg-[#f2eee6]'
             }`}
           >
             Plan Your Visit
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-3.5 h-3.5" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3.5 8h9m0 0L9 4.5M12.5 8L9 11.5" />
+            </svg>
           </a>
-        </nav>
 
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          className={`md:hidden p-2 rounded-lg transition-colors cursor-pointer ${
-            solid
-              ? 'text-[#1c1917] hover:bg-[#f2ede4]'
-              : 'text-white hover:bg-white/15'
-          }`}
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav-menu"
-          aria-label="Toggle navigation menu"
-        >
-          {menuOpen ? (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-6 h-6">
-              <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-6 h-6">
-              <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-          )}
-        </button>
+          <button
+            type="button"
+            className={`md:hidden w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+              elevated
+                ? 'text-[#111110] hover:bg-black/5'
+                : 'text-white bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20'
+            }`}
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-menu"
+            aria-label="Toggle navigation menu"
+          >
+            {menuOpen ? (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-5 h-5">
+                <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-5 h-5">
+                <path strokeLinecap="round" d="M4 8h16M4 16h16" />
+              </svg>
+            )}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Dropdown Menu */}
+      {/* Mobile Floating Sheet */}
       {menuOpen && (
         <nav
           id="mobile-nav-menu"
           aria-label="Mobile"
-          className="md:hidden border-t border-[#e6dfd2] bg-[#faf8f4] px-6 py-5 space-y-1 shadow-lg"
+          className="pointer-events-auto md:hidden mt-2.5 max-w-5xl mx-auto rounded-3xl bg-[#fbf9f5]/95 backdrop-blur-xl border border-black/10 shadow-[0_20px_50px_-15px_rgba(17,17,16,0.25)] p-4 space-y-1"
         >
           {links.map((link) => {
             const isActive = activeId === link.href.replace('#', '')
@@ -185,23 +190,31 @@ export default function Navbar({ links }) {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className={`block px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                className={`flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-[#f2ede4] text-[#96723a]'
-                    : 'text-[#57534e] hover:bg-[#f2ede4]/60 hover:text-[#1c1917]'
+                    ? 'bg-[#111110] text-white'
+                    : 'text-[#57534e] hover:bg-black/5 hover:text-[#111110]'
                 }`}
               >
-                {link.label}
+                <span>{link.label}</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-4 h-4 opacity-50" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 4l4 4-4 4" />
+                </svg>
               </a>
             )
           })}
-          <a
-            href="#visit"
-            onClick={() => setMenuOpen(false)}
-            className="block mt-3 text-center px-5 py-3 rounded-full bg-[#1e293b] text-[#faf8f4] text-sm font-medium hover:bg-[#96723a] transition-colors"
-          >
-            Plan Your Visit
-          </a>
+          <div className="pt-2">
+            <a
+              href="#visit"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-2xl bg-[#a97e42] text-white text-sm font-medium hover:bg-[#8b6532] transition-colors"
+            >
+              Plan Your Visit
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-3.5 h-3.5" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3.5 8h9m0 0L9 4.5M12.5 8L9 11.5" />
+              </svg>
+            </a>
+          </div>
         </nav>
       )}
     </header>

@@ -17,7 +17,7 @@ A warm, responsive single-page website for **Grace Fellowship Church**, built wi
 - **Ministries** — Responsive grid covering Kids & Family, Youth Group, Small Groups, and Community Outreach.
 - **Upcoming Events & Latest Sermon** — Event calendar list alongside a featured sermon card with an interactive preview modal (ready for a real audio/video embed).
 - **Visit & Prayer Request Form** — Toggle between *Plan a Visit*, *Prayer Request*, and *General Question* with inline confirmation feedback.
-- **Responsive Design & Typography** — Warm ivory, antique gold, and deep slate palette paired with `Playfair Display` and `Inter` (with system font fallbacks).
+- **Responsive Design & Typography** — Warm alabaster, obsidian, and champagne-bronze palette paired with `Instrument Serif` and `Plus Jakarta Sans` (with system font fallbacks).
 
 ## Tech Stack
 
@@ -41,7 +41,8 @@ church/
     ├── index.css               # Tailwind import, @theme palette & base fonts
     ├── App.jsx                 # Main single-page church layout & modal/form state
     ├── components/
-    │   └── Navbar.jsx          # Fixed scroll-aware navbar & shared CrossMark icon
+    │   ├── Navbar.jsx          # Floating glass pill navbar & shared CrossMark icon
+    │   └── Reveal.jsx          # Scroll-triggered reveal transitions
     ├── data/
     │   └── churchData.js       # Editable church info, services, values, ministries, events & sermon
     └── assets/

@@ -1,29 +1,53 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
-  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  --color-cream: #faf8f4;
-  --color-linen: #f2ede4;
-  --color-sand: #e6dfd2;
-  --color-gold: #b0894c;
-  --color-gold-dark: #96723a;
-  --color-slate-deep: #1e293b;
-  --color-ink: #1c1917;
-  --color-ink-muted: #57534e;
+  --color-canvas: #fbf9f5;
+  --color-surface: #f2eee6;
+  --color-hairline: #e4ddd0;
+  --color-bronze: #a97e42;
+  --color-bronze-light: #c9a268;
+  --color-bronze-dark: #8b6532;
+  --color-obsidian: #111110;
+  --color-charcoal: #1c1b19;
+  --color-muted: #686259;
 }
 
 @layer base {
-  body {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-obsidian);
     font-family: var(--font-sans);
-    background-color: var(--color-cream);
-    color: var(--color-ink);
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1,
   h2,
-  h3 {
+  .font-display {
     font-family: var(--font-serif);
+  }
+}
+
+@keyframes hero-zoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.animate-hero-zoom {
+  animation: hero-zoom 24s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-zoom {
+    animation: none;
   }
 }
